@@ -75,7 +75,7 @@ const fresh=()=>({coins:1000,xp:0,lvl:1,own:{},opened:0,pity:0,best:[],freeAt:Da
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||typeof S.coins!=="number")S=fresh();
-S.lang=window.SB_LANG||S.lang||"fr";if(typeof S.freeBeltAt!=="number")S.freeBeltAt=0;if(!S.soapGift){S.soapGift=1;if(!S.own["bath:soap"]||S.own["bath:soap"].n<1)S.own["bath:soap"]={n:1,sers:[],fresh:true}}   // every player starts with the Soap card
+S.lang=window.SB_LANG||S.lang||"fr";if(typeof S.freeBeltAt!=="number")S.freeBeltAt=0;   // every player starts with the Soap card
 S.up=Object.assign({spd:0,luck:0,disc:0,fin:0},S.up||{});S.sets=S.sets||{};S.misLv=S.misLv||1;S.best=S.best||[];
 const newMis=()=>MIS.map(([k,g,r])=>({k,g,r,p:0,ok:false}));
 // challenges are daily: a fresh set each local day
