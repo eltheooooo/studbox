@@ -1,0 +1,49 @@
+/* écran de connexion : le même studio clair que le jeu, une seule carte au centre */
+html.sb-locked,html.sb-locked body{overflow:hidden}
+.sba{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:24px 16px;overflow-y:auto;
+  background:radial-gradient(900px 600px at 50% 0%,#f4f8fc,transparent 65%),linear-gradient(180deg,var(--bg),var(--bg2));transition:opacity .45s,visibility .45s}
+.sba.off{opacity:0;visibility:hidden}
+.sbc{width:min(400px,100%);display:flex;flex-direction:column;align-items:center;gap:18px}
+.sbbox{width:150px;height:auto;filter:drop-shadow(0 18px 22px rgba(10,15,46,.22));animation:sbfloat 4s ease-in-out infinite}
+@keyframes sbfloat{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.sbbox{animation:none}}
+.sblogo{font:900 54px/.9 var(--d);text-transform:uppercase;letter-spacing:.01em;margin-top:-6px}
+.sbtabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(10,15,46,.07);width:100%}
+.sbtabs button{flex:1;min-height:42px;border-radius:11px;font:800 14px var(--b);color:var(--mut)}
+.sbtabs [aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(10,15,46,.25)}
+.sba form{width:100%;display:flex;flex-direction:column;gap:14px}
+.sba form[hidden],.sbmsg[hidden]{display:none}
+.sba label{display:flex;flex-direction:column;gap:6px;font:800 13px var(--b);color:var(--mut)}
+.sba input{min-height:52px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font:700 16px var(--b);outline:none;transition:border-color .15s}
+.sba input:focus{border-color:var(--ink)}
+.sba .bk{width:100%;margin-top:4px}
+.sberr{margin:0;min-height:1.2em;color:var(--redd);font:700 14px/1.4 var(--b);text-align:center}
+.sberr:empty{display:none}
+.sblink{align-self:center;padding:6px;font:700 14px var(--b);color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.sbmsg{width:100%;padding:22px;border-radius:18px;background:#fff;text-align:center;font:600 15px/1.5 var(--b);box-shadow:0 16px 30px -18px rgba(10,15,46,.4)}
+.sbmsg b:first-child{display:block;font:900 26px/1 var(--d);text-transform:uppercase;margin-bottom:8px}
+.sbmsg p{margin:8px 0 0}
+.sbsmall{color:var(--mut);font-size:13px}
+.sba .sbu{display:none}
+.sba[data-mode=up] .sbu{display:flex}
+.sba[data-mode=forgot] .sbp{display:none}
+.sba[data-mode=reset] .sbe,.sba[data-mode=reset] .sbtabs,.sba[data-mode=reset] .sblink{display:none}
+footer .who{color:#fff;font-weight:700}
+.sba .sblang{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px}
+.sbok{flex-direction:row!important;align-items:flex-start;gap:10px!important;font:600 13px/1.45 var(--b)!important;color:var(--mut)!important;cursor:pointer}
+.sbok input{flex:none;width:20px;height:20px;min-height:0!important;margin:1px 0 0;padding:0;accent-color:var(--ink)}
+.sbok a,.sblegal a{color:var(--ink);font-weight:700}
+.sba .sbok{display:none}.sba[data-mode=up] .sbok{display:flex}
+.sblegal{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:600 12px var(--b)}
+.sblegal a{color:var(--mut);font-weight:600}
+.sbdel{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:16px;background:rgba(10,15,46,.55);backdrop-filter:blur(4px)}
+.sbdbox{width:min(440px,100%);background:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 60px -20px rgba(10,15,46,.6)}
+.sbdbox h3{font:900 30px/1 var(--d);text-transform:uppercase;margin:0}
+.sbdbox p{margin:0;font:600 15px/1.5 var(--b);color:#1d2547}
+.sbdbox label{display:flex;flex-direction:column;gap:6px;font:800 13px var(--b);color:var(--mut)}
+.sbdbox input{min-height:50px;padding:0 14px;border-radius:12px;border:2px solid var(--line);font:700 16px var(--b);outline:none}
+.sbdbox input:focus{border-color:var(--ink)}
+.sbdacts{display:flex;gap:10px;flex-wrap:wrap}.sbdacts .bk{flex:1;min-height:50px;font-size:19px;padding:0 14px}
+footer nav.legal{display:flex;flex-wrap:wrap;gap:6px 16px;width:100%;font-size:13px}
+footer nav.legal a{color:#c3cdea}
+footer #sbdel{background:none;color:#ff9aa4;text-decoration:underline;text-underline-offset:3px}
